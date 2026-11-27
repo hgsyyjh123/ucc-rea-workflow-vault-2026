@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
 <title>Private Research Archive — Capability Link Required</title>
 <style>
   * { box-sizing: border-box; }
@@ -67,6 +68,7 @@ async function unlockArchive() {
     );
     const htmlStr = new TextDecoder('utf-8').decode(plainBuf);
 
+    window.__VAULT_CAP_KEY = m[1];
     document.open();
     document.write(htmlStr);
     document.close();
